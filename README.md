@@ -12,6 +12,49 @@ Home improvement businesses frequently miss potential customers because employee
 
 An AI voice receptionist can help businesses respond to inquiries consistently while reducing repetitive administrative work.
 
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[Customer Voice or Text] --> B[Speech Recognition / Text Input]
+    B --> C[Python Application Server]
+    C --> D[n8n Webhook]
+    D --> E[Validate Request]
+    E --> F[Build Conversation Context]
+    F --> G[Groq AI Reasoning]
+    G --> H[Validate AI Response]
+    H --> I[Python Application Server]
+    I --> J[(SQLite Database)]
+    I --> K[Spoken Response]
+    I --> L[Consultation Link]
+    I --> M[Human Assistance Request]
+```
+
+## Technology Stack
+
+| Technology | Purpose |
+|------------|---------|
+| n8n | Workflow orchestration |
+| Groq | AI reasoning and natural conversation |
+| Llama 3.3 70B | Language understanding |
+| Python | Backend application server |
+| SQLite | Conversation history and lead storage |
+| Web Speech API | Speech recognition and voice responses |
+| Cal.com | Consultation scheduling link |
+| JavaScript | Interactive voice interface |
+
+## Technical Highlights
+
+- Conversation history and contextual memory
+- Structured AI response validation
+- Duplicate request prevention
+- Authenticated webhook communication
+- Persistent lead storage
+- Retry handling for optional external integrations
+
+The current implementation supports browser-based voice conversations and records escalation requests locally. Telephone integration and live call transfers are potential extensions.
+
+---
 ## How It Works
 
 1. **Incoming Inquiry** — The AI receptionist greets the customer and identifies their reason for calling.
